@@ -1,22 +1,47 @@
-# Apple Intelligence / Siri / Private Relay rules
-# Extracted from Lunariae Remix config, PROXY policy set in Shadowrocket RULE-SET
+# NAME: AppleIntelligence
+# Apple Intelligence / Siri AI / Private Relay 規則集（Shadowrocket RULE-SET）
+# UPDATED: 2026-12-20
+# TOTAL: 28
+# 來源：Lunariae Remix 配置 Apple Intelligence 段落（20 條）
+#       + jingcaifeng666-prog/siri-ai-shadowrocket-rules（26 條，6 處公開規則源合併）
+# 去重合併，策略在小火箭 RULE-SET 裡選 PROXY / 美國節點，排在蘋果服務直連規則之前。
+# 不要加進 HTTPS 解密，不要加進 Host。
+# 注意：含通配、關鍵詞和大後綴，會把天氣、App Store 令牌等少量蘋果服務也拉到代理節點。
+
+# --- Siri 核心 ---
 DOMAIN,guzzoni.apple.com
+DOMAIN,guzzoni-apple-com.v.aaplimg.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN-WILDCARD,*siri*.apple.com
+DOMAIN-KEYWORD,siri
+
+# --- Apple 中繼 ---
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+DOMAIN-SUFFIX,apple-relay.akamaized.net
+DOMAIN-SUFFIX,apple-relay.tasty-edge.com
+DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
+DOMAIN-SUFFIX,cp4.cloudflare.com
+
+# --- Private Cloud Compute mask ---
 DOMAIN,mask-api.fe.apple-dns.net
 DOMAIN,mask-api.icloud.com
 DOMAIN,mask-t.apple-dns.net
 DOMAIN,mask.apple-dns.net
-DOMAIN-SUFFIX,smoot.apple.com
-DOMAIN-SUFFIX,apple-relay.apple.com
-DOMAIN-SUFFIX,apple-relay.cloudflare.com
-DOMAIN-SUFFIX,apple-relay.tasty-edge.com
-DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
-DOMAIN-SUFFIX,cp4.cloudflare.com
-DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
-DOMAIN-SUFFIX,gateway.icloud.com
-DOMAIN-SUFFIX,ls.apple.com
+DOMAIN-WILDCARD,*mask*.apple-dns.net
+DOMAIN-WILDCARD,*mask*.icloud.com
 DOMAIN-SUFFIX,mask-h2.icloud.com
 DOMAIN-SUFFIX,mask.icloud.com
+DOMAIN-SUFFIX,gateway.icloud.com
+
+# --- 位置 / 天氣 ---
+DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
+DOMAIN-SUFFIX,ls.apple.com
+DOMAIN,weatherkit.apple.com
+
+# --- App Store 令牌 / 靜態資源 ---
+DOMAIN,amp-api.apps.apple.com
+DOMAIN,sf-api-token-service.itunes.apple.com
+DOMAIN-SUFFIX,apps.mzstatic.com
 DOMAIN-SUFFIX,apps.mastic.com
-DOMAIN-KEYWORD,siri
-DOMAIN-SUFFIX,apple-relay.akamaized.net
-DOMAIN-SUFFIX,apple-relay.fastly-edge.com
