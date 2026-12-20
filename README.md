@@ -2,7 +2,7 @@
 
 ### 配置模式下讓 Apple Intelligence 流量走對節點
 
-**20 條域名 · Shadowrocket RULE-SET · 一條連結導入**
+**28 條域名 · Shadowrocket RULE-SET · 一條連結導入**
 
 **直接複製導入（類型 RULE-SET，策略選 PROXY 或美國節點，排在規則最上面）：**
 
@@ -14,7 +14,7 @@ https://raw.githubusercontent.com/Salam-6/shadowrocket-rules/main/AppleIntellige
 
 ## 這是什麼
 
-一份 Shadowrocket（小火箭）的 `RULE-SET` 規則集，只管 Siri AI / Apple Intelligence / Private Relay 的流量。規則提取自 Lunariae Remix 配置中專門標註的 Apple Intelligence 段落，共 20 條。
+一份 Shadowrocket（小火箭）的 `RULE-SET` 規則集，只管 Siri AI / Apple Intelligence / Private Relay 的流量。規則提取自 Lunariae Remix 配置中專門標註的 Apple Intelligence 段落，去重合併共 28 條。
 
 Apple Intelligence 不是一個域名，是一串：中繼、Siri 搜索、Private Cloud Compute 的 mask 接口、位置服務，任何一個走錯節點都可能報錯。這份規則集把這一串域名打包，策略統一走代理節點。
 
@@ -48,7 +48,7 @@ https://raw.githubusercontent.com/Salam-6/shadowrocket-rules/main/AppleIntellige
 
 ---
 
-## 20 條域名，每條是幹嘛的
+## 28 條域名，每條是幹嘛的
 
 | 域名 | 作用 |
 | --- | --- |
@@ -72,6 +72,13 @@ https://raw.githubusercontent.com/Salam-6/shadowrocket-rules/main/AppleIntellige
 | `ls.apple.com`（後綴） | 位置服務整組 |
 | `apps.mastic.com`（後綴） | Apple Intelligence 相關服務 |
 | `DOMAIN-KEYWORD,siri` | 兜底抓所有帶 siri 的域名 |
+| `*mask*.apple-dns.net`、`*mask*.icloud.com`（通配） | mask 變體主機名 |
+| `*siri*.apple.com`（通配） | Siri 變體主機名 |
+| `guzzoni-apple-com.v.aaplimg.com` | Siri 接口 CDN 別名 |
+| `weatherkit.apple.com` | 天氣 |
+| `amp-api.apps.apple.com` | App Store 接口 |
+| `sf-api-token-service.itunes.apple.com` | App Store 令牌 |
+| `apps.mzstatic.com`（後綴） | App Store 靜態資源 |
 
 取捨說明：`ls.apple.com` 後綴和 `DOMAIN-KEYWORD,siri` 範圍較寬，位置服務和名字帶 siri 的域名會一起走代理節點。介意的話可以下載文件改成本地規則，在不想用的行首加 `#` 關掉，建議一次只關一條、關完測一次 Siri。
 
@@ -97,13 +104,14 @@ https://raw.githubusercontent.com/Salam-6/shadowrocket-rules/main/AppleIntellige
 
 ## 來源
 
-2026-12-20 從 Lunariae Remix 配置中提取 Apple Intelligence / Siri / Private Relay 段落的 20 條 PROXY 規則，整理成獨立規則集。原配置中 Apple 服務直連規則（apple.com、icloud.com 等約 400 條）和廣告攔截規則未收錄。
+2026-12-20 從 Lunariae Remix 配置提取 Apple Intelligence 段落 20 條，與 jingcaifeng666-prog/siri-ai-shadowrocket-rules 的 26 條（6 處公開規則源合併、真機實測版）去重合併為 28 條。原配置中 Apple 服務直連和廣告攔截規則未收錄。
 
 ## 更新日誌
 
 | 日期 | 改動 |
 | --- | --- |
 | 2026-12-20 | 首版發布：20 條 Apple Intelligence 規則集 |
+| 2026-12-20 | 合併完整版：28 條，補通配、天氣、App Store 令牌 |
 
 ## 免責聲明
 
